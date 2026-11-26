@@ -1,0 +1,1301 @@
+add_bright_spot: false
+amplitude_init_sweeps:
+  lens_light:
+    enabled: false
+    mode: cycle
+    values: []
+  source:
+    enabled: false
+    mode: cycle
+    values:
+    - 0.2
+artifacts:
+  per_sample_final: false
+  sample_previews: false
+batch_size: 1
+conv_init_path: data/init/sie_arcsinh1.5.npy
+daps_handoff:
+  include_trajectory: false
+  load_root: null
+  save: true
+  source_override:
+    mode: none
+data:
+  bands:
+  - i
+  center_arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+  center_exclude_arcs: true
+  center_mode: brightest
+  center_search_radius_arcsec: 0.8
+  center_search_radius_pixels: null
+  center_yx: null
+  convergence_shape:
+  - 1
+  - 128
+  - 128
+  custom_convergence_path: null
+  custom_source_path: null
+  default_sigma: 0.01
+  image_paths: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci.fits
+  lens_light_shape:
+  - 1
+  - 128
+  - 128
+  lens_redshift: 0.1
+  load_lens_light: together
+  name: fits_observation
+  noise_kind: std
+  noise_paths: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_noise.fits
+  pixel_mask_paths: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_mask.fits
+  pixel_mask_semantics: invalid_is_nonzero
+  pixel_scale_arcsec: 0.05
+  psf_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_psf.fits
+  source_shape:
+  - 1
+  - 128
+  - 128
+  spatial_crop:
+    arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+    margin_arcsec: 0.4
+    min_fov_arcsec: 4.8
+    mode: arc_mask_extent
+diagnostics:
+  render_policy: deferred
+  sample_limit_per_chunk: 4
+er_guard_steps: -1
+er_thresh: 0.5
+eval_fid: false
+eval_fn_list:
+- psnr
+- ssim
+extra_add_noise: true
+extra_diffusion_sigma: 0.05
+extra_diffusion_steps: 0
+gpu: 0
+inference_mode: joint
+light_init_path: null
+mge_cache:
+  generation_revision: 0
+  lookup: content
+  policy: prefer
+  root: null
+mock_measurement_selection:
+  accept_connected_arcs: true
+  arc_radial_max_er: 1.5
+  arc_radial_min_er: 0.5
+  component_smoothing_sigma_pix: 1.0
+  component_threshold_fraction_of_peak: 0.05
+  enabled: true
+  global_sample_count: null
+  max_lens_replacements: 4
+  max_source_attempts_per_lens: 16
+  maximum_arc_radial_scatter_fraction: 0.35
+  minimum_arc_annular_flux_fraction: 0.8
+  minimum_arc_coverage_deg: 180.0
+  minimum_arc_dominant_flux_fraction: 0.8
+  minimum_einstein_radius_arcsec: 0.5
+  minimum_lensed_source_components: 2
+mock_noise:
+  background_sigma: 0.008
+  background_sigma_max: 0.01
+  background_sigma_min: 0.007
+  background_sigma_mode: fixed
+  intensity_clip: 0.5
+  mode: legacy_gaussian
+  peak_sigma_max: 0.025
+  peak_sigma_min: 0.015
+  peak_sigma_mode: fixed
+  peak_sigma_value: 0.02
+  signal_variance_coefficient_max: 0.00055
+  signal_variance_coefficient_min: 0.00035
+  signal_variance_coefficient_mode: fixed
+  signal_variance_coefficient_value: 0.00045
+  variance_floor: 1.0e-12
+mock_powerlaw:
+  candidate_id: null
+  enabled: false
+  per_run_figures: false
+mock_randomness:
+  base_seed: null
+  policy: legacy_device_stream
+name: obs_slacs1525_gold_literature_auto_central_full2x15_tol1e5_pointwise
+num_images: 1
+num_runs: 100
+observation_geometry:
+  mode: match_resolved_measurement
+observation_likelihood:
+  mode: gaussian_varmap
+  model_variance:
+    exposure_time_s: null
+    fixed_variance_source: infer_from_total
+    fixed_variance_value: null
+    negative_fixed_variance_tolerance: 1.0e-12
+    noise_correlation_factor: null
+    variance_floor: 1.0e-12
+observation_reference:
+  kappa_er_arcsec: null
+  lens_light_hlr_arcsec: null
+  source_hlr_arcsec: null
+prior:
+  hybrid_weights:
+    convergence: 1.0
+    coupled: 1.0
+    lens_light: 1.0
+  mode: coupled
+prior_models:
+  coupled_lens:
+    model_config:
+      attention_resolutions: 16
+      channel_mult: ''
+      class_cond: false
+      dropout: 0.0
+      grayscale: true
+      image_size: 128
+      in_channels: 2
+      learn_sigma: true
+      model_path: /home/user/ckwan1/ml_project/conditional-guided-diffusion/checkpoints/joint_mass_light_redshift/ema_0.9999_200000.pt
+      num_channels: 128
+      num_head_channels: 64
+      num_heads: 4
+      num_heads_upsample: -1
+      num_res_blocks: 2
+      redshift_cond_dim: 1
+      resblock_updown: true
+      scalar_cond_dim: 0
+      use_checkpoint: false
+      use_fp16: false
+      use_new_attention_order: false
+      use_scale_shift_norm: true
+    name: ddpm
+  source:
+    model_config:
+      attention_resolutions: 16
+      channel_mult: ''
+      class_cond: false
+      dropout: 0.0
+      grayscale: true
+      image_size: 128
+      in_channels: 1
+      learn_sigma: true
+      model_path: /home/user/ckwan1/ml_project/strong-lensing-sampling/model/model_weight/galaxies_ema_0.9999_200000.pt
+      num_channels: 128
+      num_head_channels: 64
+      num_heads: 4
+      num_heads_upsample: -1
+      num_res_blocks: 2
+      redshift_cond_dim: 0
+      resblock_updown: true
+      scalar_cond_dim: 0
+      use_checkpoint: false
+      use_fp16: false
+      use_new_attention_order: false
+      use_scale_shift_norm: true
+    name: ddpm
+production:
+  central_image:
+    aperture_radius_arcsec: 0.2
+    enabled: true
+    exclude_arc_mask: true
+    peak_ratio_threshold: 0.01
+    post_psf_diagnostic: true
+  cosmology:
+    h0_km_s_mpc: 67.74
+    omega_m: 0.3089
+  critical_curve:
+    boundary_margin_pixels: 1.0
+    enabled: true
+    reject_boundary_touching: true
+    require_enclosing_center: true
+  enabled: true
+  epl:
+    center_bound_review_fraction: 0.9
+    fit_radius_re:
+    - 0.5
+    - 1.5
+    implied_re_fraction_review: 0.1
+    max_center_offset_re: 0.5
+    window_comparison:
+      enabled: true
+      windows:
+      - id: reference
+        inner_rule: relative
+        radius_re:
+        - 0.5
+        - 1.5
+      - id: adaptive
+        inner_cap_arcsec: 0.8
+        inner_floor_arcsec: 0.4
+        inner_max_re: 0.8
+        inner_rule: adaptive
+        radius_re:
+        - 0.5
+        - 1.5
+  isodensity_structure:
+    arc_azimuth_bins: 72
+    arc_support_half_width_re: 0.1
+    enabled: true
+    max_center_offset_re: 0.25
+    minimum_contour_points: 12
+    pa_reliable_mismatch_max: 0.15
+    pa_reliable_q_max: 0.95
+    target_radii_re:
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.2
+    - 1.5
+  kappa_prior_reference:
+    lens_redshift: 0.5
+    source_redshift: 1.5
+  mode_review:
+    gallery_er_weight: 4.0
+    gallery_size: 5
+    max_er_modes: 4
+    minimum_auto_primary_er_fraction: 0.7
+    minimum_auto_quality_fraction: 0.7
+    minimum_er_gap_iqr: 0.75
+    minimum_mode_size: 3
+    minimum_primary_mode_samples: 5
+    minimum_silhouette: 0.45
+  qc:
+    fractional_support_floor: 0.001
+    mode_collection_size: 5
+  radial_mass_structure:
+    annulus_width_re: 0.2
+    enabled: true
+    min_shape_pixels: 24
+    min_slope_bins: 4
+    radius_range_re:
+    - 0.2
+    - 2.0
+    slope_window_re: 0.4
+    summary_regions:
+      einstein:
+      - 0.8
+      - 1.2
+      inner:
+      - 0.2
+      - 0.5
+      outer:
+      - 1.5
+      - 2.0
+  subhalo_screen:
+    aperture_radius_pix: 3.0
+    arc_dilation_pix: 3
+    candidate_min_separation_pix: 4.0
+    candidate_search_requires_extended_support: true
+    component_elongation_fail: 5.0
+    component_elongation_review: 3.0
+    component_equivalent_radius_pix_fail: 6.0
+    component_equivalent_radius_pix_review: 4.0
+    enabled: true
+    epl_center_free: false
+    epl_er_fractional_mismatch_fail: 0.15
+    epl_er_fractional_mismatch_review: 0.08
+    epl_fit_radius_re:
+    - 0.5
+    - 1.5
+    epl_mismatch_log_rms_fail: 0.3
+    epl_mismatch_log_rms_review: 0.18
+    epl_screen_match_einstein_radius: true
+    epl_success_fraction_review: 0.9
+    er_core_range:
+    - 0.7
+    - 1.3
+    er_extended_range:
+    - 0.5
+    - 1.5
+    kappa_light_joint_positive_fail: 0.9
+    kappa_light_joint_positive_review: 0.75
+    kappa_light_spearman_fail: 0.7
+    kappa_light_spearman_review: 0.45
+    lens_light_source_stealing_fail: 0.35
+    lens_light_source_stealing_review: 0.15
+    light_arc_elongation_review: 2.0
+    light_data_ownership_fail: 0.6
+    light_data_ownership_review: 0.35
+    light_local_stealing_fail: 0.6
+    light_local_stealing_review: 0.35
+    light_peak_offset_pix_flag: 2.0
+    light_positive_fraction_flag: 0.75
+    light_same_radius_percentile_flag: 0.9
+    light_source_corr_review: 0.6
+    light_source_deficit_corr_fail: 0.85
+    light_source_deficit_corr_review: 0.6
+    light_tangential_alignment_deg_review: 30.0
+    local_component_threshold_fraction: 0.5
+    local_peak_presence_possible: 0.7
+    local_peak_search_radius_pix: 5.0
+    localization_r68_pix_fail: 4.0
+    localization_r68_pix_review: 2.5
+    low_order_angular_max_m: 4
+    low_order_angular_power_fail: 0.75
+    low_order_angular_power_review: 0.55
+    max_candidates_per_mode: 3
+    maximum_filter_size_pix: 5
+    min_mode_samples: 10
+    mode_scope: all_er_modes
+    n_same_radius_controls: 96
+    positive_fraction_borderline: 0.65
+    positive_fraction_possible: 0.8
+    robust_spatial_score_borderline: 1.0
+    robust_spatial_score_possible: 2.0
+    same_radius_percentile_borderline: 0.85
+    same_radius_percentile_possible: 0.95
+    save_figures: true
+    search_r_over_re_range:
+    - 0.25
+    - 2.0
+    smooth_sigma_pix: 1.0
+  system_info:
+    sources:
+    - type: observation_fits
+    - path: data/metadata/slacs_gold_physical_redshifts.txt
+      type: catalog
+    system_id: null
+project_name: Strong_lensing
+reproducibility:
+  cudnn_benchmark: true
+  cudnn_deterministic: true
+  inference_randomness:
+    policy: stage_keyed_v1
+run_execution:
+  mode: flatten_into_batch
+  parallel:
+    backend: torchrun
+    cleanup_shards: false
+    enabled: false
+    shard_axis: runs_first
+  sample_chunk_child: false
+  stage_batch_size:
+    daps: null
+    pnpdm: null
+run_output:
+  checkpoint:
+    enabled: false
+    finalize_only: false
+    incompatible_policy: error
+    resume: false
+  mode: full
+runtime_profiling:
+  detail_sample_every: 100
+  enabled: true
+  live_progress: false
+  regularizer_breakdown: true
+sampler:
+  annealing_scheduler_config:
+    name: edm
+    num_steps: 250
+    sigma_max: 10.0
+    sigma_min: 0.015
+    timestep: poly-7
+  annealing_scheduler_convergence_config:
+    name: edm
+    num_steps: 250
+    sigma_max: 10
+    sigma_min: 0.015
+    timestep: poly-7
+  annealing_scheduler_lens_light_config: null
+  annealing_scheduler_source_config:
+    name: edm
+    num_steps: 250
+    sigma_max: 10
+    sigma_min: 0.015
+    timestep: poly-7
+  coupled_lens_input_config:
+    daps:
+      mode: joint
+      switch_fraction: 0.5
+    pnpdm:
+      mode: joint
+  diffusion_scheduler_config:
+    name: edm
+    num_steps: 8
+    sigma_min: 0.01
+    terminal_projection: none
+    timestep: poly-7
+  diffusion_scheduler_convergence_config: null
+  diffusion_scheduler_lens_light_config: null
+  diffusion_scheduler_source_config: null
+  dps_annealing_scheduler_config:
+    scale_end: 1.0
+    scale_start: 0.0
+    schedule: sigmoid
+    sigma_t: 20
+    t_bar: 500
+  dps_annealing_scheduler_convergence_config: null
+  dps_annealing_scheduler_lens_light_config: null
+  dps_annealing_scheduler_source_config: null
+  dps_diffusion_scheduler_config:
+    clip_denoised: false
+    dynamic_threshold: false
+    model_mean_type: epsilon
+    model_var_type: learned_range
+    noise_schedule: linear
+    num_steps: 1000
+    rescale_timesteps: false
+    timestep_respacing: 1000
+  dps_diffusion_scheduler_convergence_config: null
+  dps_diffusion_scheduler_lens_light_config: null
+  dps_diffusion_scheduler_source_config: null
+  latent: false
+  pnpdm_annealing_scheduler_config:
+    num_steps: 100
+    rho: 0.3
+    rho_decay_rate: 0.9
+    rho_min: 0.015
+    rho_type: exponential
+  pnpdm_annealing_scheduler_convergence_config: null
+  pnpdm_annealing_scheduler_lens_light_config: null
+  pnpdm_annealing_scheduler_source_config: null
+  pnpdm_diffusion_scheduler_config:
+    common_kwargs:
+      S_churn: 0
+      S_max: .inf
+      S_min: 0
+      S_noise: 1
+      alpha: 1
+      num_steps: 40
+      sigma_max: null
+      sigma_min: null
+    edm_kwargs:
+      discretization: edm
+      rho: 7
+      scaling: none
+      schedule: linear
+      solver: euler
+    iddpm_kwargs:
+      C_1: 0.001
+      C_2: 0.008
+      M: 1000
+      discretization: iddpm
+      scaling: none
+      schedule: linear
+      solver: euler
+    mode: edm
+    ve_kwargs:
+      discretization: ve
+      scaling: none
+      schedule: ve
+      solver: euler
+    vp_kwargs:
+      discretization: vp
+      epsilon_s: 0.001
+      scaling: vp
+      schedule: vp
+      solver: euler
+  pnpdm_diffusion_scheduler_convergence_config: null
+  pnpdm_diffusion_scheduler_lens_light_config: null
+  pnpdm_diffusion_scheduler_source_config: null
+  pnpdm_update_config:
+    denoiser_rho: 0.3
+    denoiser_rho_decay_rate: 0.9
+    denoiser_rho_min: 0.015
+    denoiser_rho_mode: shared
+    denoiser_rho_type: exponential
+    lens_light_freeze_after_iterations: null
+    lens_light_freeze_center_radius_pixels: 4
+    lens_light_freeze_center_update_mode: likelihood_only
+    lens_light_freeze_mode: start
+    lens_light_freeze_snapshot: prior_x
+    prior_blend_lens: 1.0
+    prior_blend_source: 1.0
+    prior_update_mode: full
+  prior_polish_config:
+    apply_end_fraction: 1.0
+    apply_sigma_max: 10
+    apply_start_fraction: 0.0
+    blend: 0.0
+    blend_convergence: 0.0
+    blend_lens_light: 1.0
+    blend_source: 1.0
+    latents:
+    - source
+    - lens_light
+    mode: pfode
+    noise_scale: 0.0
+    pfode_steps: 2
+    rho: 0.03
+    rho_convergence: 0.03
+    rho_lens: 0.03
+    rho_lens_light: 0.03
+    rho_source: 0.03
+    verbose: false
+  sampling_mode: Both
+save_dir: results/literature/slacs1525/obs_slacs1525_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src3.0-c0.0-0.0/sa0.2-b0.2-0.5-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42
+seed: 42
+show_eval: false
+skip_first_diffusion: false
+src_init_path: data/init/gaussian6.npy
+start_idx: 0
+task:
+  dps:
+    mcmc_sampler_config: null
+  external_lens_light:
+    array_key: null
+    batch_policy: auto
+    enabled: false
+    format: auto
+    grid:
+      fov_arcsec: null
+      mode: auto
+    hdu: null
+    layout: auto
+    path: null
+    reference_amplitude:
+      mode: auto
+      value: null
+    result_run_id: 0
+    result_sample_indices: null
+    result_sampler_mode: auto
+    result_state: canonical
+    source: file
+  external_source_light:
+    array_key: null
+    batch_policy: auto
+    enabled: false
+    format: auto
+    grid:
+      fov_arcsec: null
+      mode: auto
+    hdu: null
+    layout: auto
+    path: null
+    reference_amplitude:
+      mode: auto
+      value: null
+    result_run_id: 0
+    result_sample_indices: null
+    result_sampler_mode: auto
+    result_state: canonical
+    source: file
+  lens_light_reference:
+    arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    core_admission: 'off'
+    enabled: true
+    gaussians_per_basis: 15
+    n_live: 75
+    num_bases: 2
+    protected_core_radius_arcsec: 0.4
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    sigma_min_pixels: 1.0
+  operator:
+    amplitudes:
+      fitting:
+        eps: 1.0e-12
+        joint_fit_mask:
+          arc_mask: null
+          mode: full
+        lens_light_region_weight: 1.0
+        region_normalization: inverse_variance_weight_sum
+        ridge: 1.0e-06
+        source_region_weight: 1.0
+        update_mode: least_squares
+      lens_light:
+        bounds:
+          measurement_upper_floor_factor: 2.0
+          mode: mge_relative
+          upper_factor: 1.2
+        damping: 0.1
+        fit_mask:
+          arc_mask:
+            center_mode: observation_center
+            center_search_radius_arcsec: null
+            center_search_radius_pixels: null
+            center_x: null
+            center_y: null
+            er_source: null
+            inner_er_ratio: null
+            inner_radius_arcsec: null
+            inner_radius_pixels: 0
+            outer_er_ratio: null
+            outer_radius_arcsec: null
+            outer_radius_pixels: 4
+            path: null
+            pixels_min_radius_arcsec: null
+            pixels_min_radius_er_ratio: null
+            pixels_min_radius_pixels: null
+            ring_min_radius_arcsec: null
+            ring_min_radius_pixels: null
+            type: annulus_pixel
+          mode: arc
+        fit_target_mode: observation
+        fixed: true
+        init:
+          mode: mge
+        lr: 0.001
+        mge:
+          amplitude_reference_max_scale: 1.5
+          axis_ratio_min: 0.2
+          center_half_width_pixels: 0.5
+          fit_radius_pixels: 4.0
+          num_gaussians: 8
+          sigma_max_pixels: null
+          sigma_min_pixels: 1.0
+        mode: fit
+        parameterization: shared_scalar
+        stage_policy:
+          daps:
+            fit_policy: frozen
+            initial_value: config
+          pnpdm:
+            fit_policy: frozen
+            initial_value: previous_stage
+        unfreeze_after: null
+      source:
+        bounds:
+          max: 0.5
+          min: 0.2
+          mode: absolute
+        damping: 0.1
+        fit_mask:
+          arc_mask:
+            center_mode: null
+            center_search_radius_arcsec: null
+            center_search_radius_pixels: null
+            center_x: null
+            center_y: null
+            er_source: null
+            inner_er_ratio: null
+            inner_radius_arcsec: null
+            inner_radius_pixels: null
+            outer_er_ratio: null
+            outer_radius_arcsec: null
+            outer_radius_pixels: null
+            path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+            pixels_min_radius_arcsec: null
+            pixels_min_radius_er_ratio: null
+            pixels_min_radius_pixels: null
+            ring_min_radius_arcsec: null
+            ring_min_radius_pixels: null
+            type: file
+          mode: arc
+        fixed: true
+        init:
+          mode: constant
+          value: 0.2
+        lr: 0.001
+        mode: fit
+        parameterization: shared_scalar
+        stage_policy:
+          daps:
+            fit_policy: scheduled
+            initial_value: config
+            release_fraction: 0.5
+          pnpdm:
+            fit_policy: fit
+            initial_value: previous_stage
+        unfreeze_after: null
+    bands:
+    - i
+    convergence_center_gradient_mask:
+      exclude_default_arc: true
+      mode: center_circle
+      radius_arcsec: 0.2
+      radius_pixels: null
+      weight: 0.0
+    convergence_gradient_mask: null
+    default_arc_mask_center_mode: null
+    default_arc_mask_center_search_radius_arcsec: null
+    default_arc_mask_center_search_radius_pixels: null
+    default_arc_mask_center_x: null
+    default_arc_mask_center_y: null
+    default_arc_mask_er_source: null
+    default_arc_mask_inner_er_ratio: null
+    default_arc_mask_inner_radius_arcsec: null
+    default_arc_mask_inner_radius_pixels: null
+    default_arc_mask_outer_er_ratio: null
+    default_arc_mask_outer_radius_arcsec: null
+    default_arc_mask_outer_radius_pixels: null
+    default_arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+    default_arc_mask_type: file
+    default_baseline_arc_mask_center_mode: null
+    default_baseline_arc_mask_center_search_radius_arcsec: null
+    default_baseline_arc_mask_center_search_radius_pixels: null
+    default_baseline_arc_mask_center_x: null
+    default_baseline_arc_mask_center_y: null
+    default_baseline_arc_mask_er_source: null
+    default_baseline_arc_mask_inner_er_ratio: null
+    default_baseline_arc_mask_inner_radius_arcsec: null
+    default_baseline_arc_mask_inner_radius_pixels: null
+    default_baseline_arc_mask_outer_er_ratio: null
+    default_baseline_arc_mask_outer_radius_arcsec: null
+    default_baseline_arc_mask_outer_radius_pixels: null
+    default_baseline_arc_mask_path: null
+    default_baseline_arc_mask_type: null
+    foreground_mask_policy:
+      amplitude_mge:
+        core_admission: 'off'
+        exclude_arcs: true
+      center_search:
+        core_admission: 'off'
+        exclude_arcs: true
+      core_radius_arcsec: 0.4
+      core_radius_pixels: null
+      regularizer_inner_mge:
+        core_admission: 'off'
+        exclude_arcs: true
+      regularizer_outer_mge:
+        core_admission: 'off'
+        exclude_arcs: true
+    geometry_mode: native_lens_measurement_grid
+    image_fov: 6.2
+    kappa_fov: 6.2
+    kappa_pixels: 128
+    latent_mappings:
+      convergence:
+        clip_max: 200
+        clip_min: 0.0
+        compression_factor: 1.0
+        compression_func: arcsinh
+        domain: compressed
+      lens_light:
+        clip_max: 1.0
+        clip_min: 0.0
+        compression_factor: 1.0
+        compression_func: null
+        domain: zero_centered_unit
+      source:
+        clip_max: 1.0
+        clip_min: 0.0
+        compression_factor: 1.0
+        compression_func: null
+        domain: zero_centered_unit
+    lens_light_arc_downweight: 1.0
+    lens_light_center_gradient_mask:
+      mode: none
+      radius_arcsec: null
+      radius_pixels: null
+      weight: 1.0
+    lens_light_fov: 6.2
+    lens_light_gradient_mask: null
+    lens_light_gt_amp_max: 100.0
+    lens_light_gt_amp_min: 5.0
+    lens_light_gt_amp_mode: uniform
+    lens_light_gt_amp_value: 20.0
+    lens_light_mask_center_mode: image_center
+    lens_light_mask_center_search_radius_arcsec: null
+    lens_light_mask_center_search_radius_pixels: null
+    lens_light_mask_center_x: null
+    lens_light_mask_center_y: null
+    lens_light_mask_er_source: current
+    lens_light_mask_gt_er_pixel_radius: null
+    lens_light_mask_inner_er_ratio: null
+    lens_light_mask_inner_pixel_radius: null
+    lens_light_mask_outer_er_ratio: null
+    lens_light_mask_outer_pixel_radius: null
+    lens_light_mask_pixel_radius: null
+    lens_light_mask_radius_er_ratio: null
+    lens_light_mask_type: default_arc
+    lens_light_pixels: 128
+    measurement_peak_center_mode: observation_center
+    measurement_peak_center_x: null
+    measurement_peak_center_y: null
+    measurement_peak_floor: 0.0
+    measurement_peak_mode: center_circle
+    measurement_peak_positive_only: true
+    measurement_peak_radius_arcsec: null
+    measurement_peak_radius_pixels: 16
+    method: fft
+    name: strong_lensing_multi
+    observation_center:
+      mode: data_center
+      x: null
+      y: null
+    pixels: 125
+    psf_cutout_size: 19
+    psf_fwhm_max: 0.3
+    psf_fwhm_mean: 0.08
+    psf_fwhm_min: 0.06
+    psf_fwhm_std: 0.05
+    regularizer_channel_reduce: sum
+    regularizers:
+      image_plane:
+      - arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+        arc_mask_type: file
+        detach_backprojection: true
+        flux_positive: relu
+        inside_compact_area_mode: backproject_area_scaled
+        inside_compact_area_scale: 1.0
+        inside_compact_loss_type: l1
+        inside_compact_normalize_by: none
+        inside_compact_weight: 0
+        loss_type: outside_l1
+        mask_domain: image_plane
+        mask_mode: arc
+        name: source_arc_support_from_backprojection
+        normalize_by: none
+        source_support_dilation_pixels: 3
+        source_support_mode: rasterized
+        source_support_soft_sigma_pixels: 0
+        stage_weight:
+          daps:
+            schedule:
+              final: 1.0
+              hold_fraction: 0.5
+              scheme: step
+              start: 0.0
+              warmup_fraction: 0.0
+              warmup_mode: zero
+            weight: 1.0
+          pnpdm: 1.0
+        target_variables:
+        - source
+        weight: 10
+      - arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+        arc_mask_type: file
+        arc_weight_mode: mask
+        detach_arc_weights: true
+        diagnostic_id: kappa_backproject_compact
+        loss_type: hinge_l2
+        mask_domain: image_plane
+        mask_mode: arc
+        max_compactness_arcsec: 0.3
+        name: arc_backprojection_compactness
+        schedule:
+          final: 0.0
+          hold_fraction: 0.5
+          scheme: step
+          start: 1.0
+          warmup_fraction: 0.0
+          warmup_mode: zero
+        source_floor: 0.0
+        stage_weight:
+          daps: 1.0
+          pnpdm: 0.0
+        target_variables:
+        - convergence
+        weight: 100.0
+      - arc_mask_exclude_center_mode: observation_center
+        arc_mask_exclude_center_x: null
+        arc_mask_exclude_center_y: null
+        arc_mask_exclude_inner_radius_arcsec: 0.0
+        arc_mask_exclude_inner_radius_pixels: null
+        arc_mask_exclude_outer_radius_arcsec: 0.4
+        arc_mask_exclude_outer_radius_pixels: null
+        arc_mask_exclude_type: annulus_arcsec
+        arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+        arc_mask_type: file
+        baseline_arc_mask_exclude_path: null
+        baseline_arc_mask_exclude_type: null
+        baseline_arc_mask_inner_radius_pixels: 0
+        baseline_arc_mask_outer_radius_pixels: 999
+        baseline_arc_mask_type: annulus_pixel
+        baseline_center_mode: observation_center
+        baseline_center_x: null
+        baseline_center_y: null
+        baseline_empty_bin_policy: error
+        baseline_fit_exclude_radius_mode: none
+        baseline_fit_exclude_radius_ranges_pixels: []
+        baseline_fit_exclude_target_mask_margin_pixels: 0.0
+        baseline_fit_max_radius_pixels: null
+        baseline_fit_min_radius_arcsec: 0.4
+        baseline_fit_min_radius_pixels: null
+        baseline_fit_r0_pixels: 1.0
+        baseline_mask_domain: image_plane
+        baseline_mask_mode: arc
+        baseline_monotonic_projection: none
+        baseline_profile_mode: radial_bin_mean
+        baseline_quantile: 0.75
+        baseline_reference: lens_light_reference
+        baseline_smooth_sigma_bins: 0.0
+        center_mode: observation_center
+        center_x: null
+        center_y: null
+        detach_baseline: true
+        diagnostic_central_exclusion_radius_arcsec: 0.4
+        diagnostic_central_exclusion_radius_pixels: null
+        diagnostic_id: clump_arc
+        ellipse_axis_ratio: null
+        ellipse_min_axis_ratio: 0.2
+        ellipse_moments_cache: true
+        ellipse_moments_source: observation
+        ellipse_position_angle_deg: 0.0
+        ellipse_print_moments: true
+        ellipse_save_diagnostic: true
+        lens_light_floor: 0.0
+        loss_type: l2
+        margin_fraction: 0.05
+        margin_value: 0.0
+        mask_domain: image_plane
+        mask_mode: arc
+        mask_save_diagnostic: true
+        mode: pointwise_mge
+        name: lens_light_arc_clump_suppression
+        normalize_by: none
+        radial_bins: 64
+        radial_geometry: elliptical_mge_profile
+        residual_mode: clump
+        schedule:
+          final: 0.0
+          hold_fraction: 0.9
+          scheme: cosine
+          start: 1.0
+          warmup_fraction: 0.0
+          warmup_mode: zero
+        shared_baseline_profile_id: lens_light_full_field
+        stage_weight:
+          daps: 1.0
+          pnpdm: 0.0
+        target_variables:
+        - lens_light
+        use_amplitude_scaled_lens_light: true
+        weight: 10000.0
+      - arc_mask_inner_radius_arcsec: 0.4
+        arc_mask_inner_radius_pixels: null
+        arc_mask_outer_radius_arcsec: 2.85
+        arc_mask_outer_radius_pixels: null
+        arc_mask_type: annulus_arcsec
+        baseline_arc_mask_exclude_path: null
+        baseline_arc_mask_exclude_type: null
+        baseline_arc_mask_inner_radius_pixels: 0
+        baseline_arc_mask_outer_radius_pixels: 999
+        baseline_arc_mask_type: annulus_pixel
+        baseline_center_mode: observation_center
+        baseline_center_x: null
+        baseline_center_y: null
+        baseline_empty_bin_policy: error
+        baseline_fit_exclude_radius_mode: none
+        baseline_fit_exclude_radius_ranges_pixels: []
+        baseline_fit_exclude_target_mask_margin_pixels: 0.0
+        baseline_fit_max_radius_pixels: null
+        baseline_fit_min_radius_arcsec: 0.4
+        baseline_fit_min_radius_pixels: null
+        baseline_fit_r0_pixels: 1.0
+        baseline_mask_domain: image_plane
+        baseline_mask_mode: arc
+        baseline_monotonic_projection: none
+        baseline_profile_mode: radial_bin_mean
+        baseline_quantile: 0.75
+        baseline_reference: lens_light_reference
+        baseline_smooth_sigma_bins: 0.0
+        center_mode: observation_center
+        center_x: null
+        center_y: null
+        detach_baseline: true
+        diagnostic_central_exclusion_radius_arcsec: 0.4
+        diagnostic_central_exclusion_radius_pixels: null
+        diagnostic_id: hole_arc
+        ellipse_axis_ratio: null
+        ellipse_min_axis_ratio: 0.2
+        ellipse_moments_cache: true
+        ellipse_moments_source: observation
+        ellipse_position_angle_deg: 0.0
+        ellipse_print_moments: true
+        ellipse_save_diagnostic: true
+        hole_loss_type: l2
+        hole_weight: 1.0
+        lens_light_floor: 0.0
+        loss_type: l2
+        margin_fraction: 0.05
+        margin_value: 0.0
+        mask_domain: image_plane
+        mask_mode: arc
+        mask_save_diagnostic: true
+        mode: pointwise_mge
+        name: lens_light_arc_clump_suppression
+        normalize_by: none
+        radial_bins: 64
+        radial_geometry: elliptical_mge_profile
+        residual_mode: hole
+        schedule:
+          final: 0.0
+          hold_fraction: 0.9
+          scheme: cosine
+          start: 1.0
+          warmup_fraction: 0.0
+          warmup_mode: zero
+        shared_baseline_profile_id: lens_light_full_field
+        stage_weight:
+          daps: 1.0
+          pnpdm: 0.0
+        target_variables:
+        - lens_light
+        use_amplitude_scaled_lens_light: true
+        weight: 10000.0
+      - diagnostic_id: invalid_source_pixels
+        flux_positive: relu
+        loss_type: l1
+        mask_domain: image_plane
+        mask_mode: invalid_observation_pixels
+        name: source_lensed_flux_in_invalid_pixels
+        normalize_by: none
+        source_floor: 0.0
+        stage_weight:
+          daps: 1.0
+          pnpdm: 1.0
+        target_variables:
+        - source
+        use_amplitude_scaled_source: true
+        weight: 10.0
+      - arc_mask_path: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy
+        arc_mask_type: file
+        center_mode: observation_center
+        center_x: null
+        center_y: null
+        convergence_update_mode: raytrace
+        core_mask_mode: circular_core
+        core_radius_arcsec: 0.2
+        core_radius_er_ratio: null
+        core_radius_pixels: null
+        core_softness_pixels: 0.0
+        diagnostic_id: central_kappa_exclusion
+        kappa_gradient_policy: raw
+        kappa_gradient_support_mode: full
+        mask_domain: image_plane
+        mask_mode: outside_arc
+        mask_normalize: false
+        name: central_lensed_source_exclusion
+        normalize_by_mask: false
+        penalty_type: l1
+        source_field_domain: pre_psf
+        source_floor: 0.0
+        source_floor_mode: relative_arc_peak
+        source_floor_relative_arc_peak: 0.001
+        stage_weight:
+          daps: 1.0
+          pnpdm: 0.0
+        target_variables:
+        - convergence
+        use_amplitude_scaled_source: true
+        weight: 1000.0
+      kappa: []
+      lens_light: []
+      source: []
+    render_grid_mode: measurement
+    save_component_diagnostics: false
+    sigma: 0.01
+    source_fov: 3.0
+    source_gradient_mask: null
+    source_grid_center:
+      x_arcsec: 0.0
+      y_arcsec: 0.0
+    source_gt_amp_max: 3.0
+    source_gt_amp_min: 1.0
+    source_gt_amp_mode: uniform
+    source_gt_amp_value: 1.0
+    source_mask_center_mode: observation_center
+    source_mask_center_search_radius_arcsec: null
+    source_mask_center_search_radius_pixels: null
+    source_mask_center_x: null
+    source_mask_center_y: null
+    source_mask_downweight: 0.0
+    source_mask_exclude_default_arc: true
+    source_mask_pixel_radius: null
+    source_mask_radius_arcsec: 0.2
+    source_mask_type: center_circle
+    src_pixels: 128
+    synthetic_lensed_source_masks:
+      baseline_arc_buffer_pixels: 2
+      dilation_pixels: 1
+      enabled: false
+      insufficient_arc_policy: error
+      minimum_radius_pixels: 8.0
+      minimum_selected_pixels: 5
+      persist_bundle: true
+      relative_threshold: 0.03
+      ring_inner_percentile: 5.0
+      ring_margin_pixels: 3.0
+      ring_minimum_radius_pixels: 8.0
+      ring_outer_percentile: 95.0
+      threshold_mode: relative
+    tukey_alpha: 0.0
+    use_variable_gradient_masks: true
+    video_bands: null
+  pixel:
+    mcmc_sampler_config:
+      amp_lr_apply_convergence: false
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_source: true
+      amp_lr_max_factor: 1.0
+      amp_lr_min_factor: 0.0001
+      amp_lr_power: 1.0
+      amp_lr_precondition: true
+      amp_lr_reference: 1.0
+      gradient_balance_diagnostics:
+        mode: 'off'
+      include_prior_term: true
+      include_xt_term: true
+      individual_regularizer_gradient_diagnostics:
+        enabled: false
+        inner_step_sampling: five_point
+      lens_light_likelihood_freeze_until_fraction: 0.0
+      lens_light_mask_downweight_delay_fraction: 0.3
+      lens_light_mask_downweight_final: 1.0
+      lens_light_mask_downweight_scheme: cosine
+      lens_light_mask_downweight_start: 0.005
+      lr: 1.0e-05
+      lr_conv: null
+      lr_conv_delay_fraction: 0.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_start_factor: 1.0
+      lr_light: 1.0e-05
+      lr_light_delay_fraction: 0.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_start_factor: 1.0
+      lr_min_ratio: 0.01
+      lr_source: null
+      lr_source_delay_fraction: 0.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_start_factor: 1.0
+      mc_algo: langevin
+      num_steps: 400
+      prior_anchor_scale_convergence: 1.0
+      prior_anchor_scale_lens_light: 1.0
+      prior_anchor_scale_source: 1.0
+      prior_solver: gaussian
+      source_likelihood_freeze_until_fraction: 0.0
+      tau: 0.01
+      tau_conv_final: 1
+      tau_conv_scheme: linear
+      tau_conv_start: 1
+      tau_light_final: 1
+      tau_light_scheme: linear
+      tau_light_start: 1
+      tau_source_final: 1
+      tau_source_scheme: linear
+      tau_source_start: 1
+      update_mode: jacobi
+      use_lr_scheduler: true
+  pixel_hmc:
+    mcmc_sampler_config:
+      amp_lr_apply_convergence: false
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_source: true
+      amp_lr_max_factor: 1.0
+      amp_lr_min_factor: 0.0001
+      amp_lr_power: 2.0
+      amp_lr_precondition: false
+      amp_lr_reference: 1.0
+      include_prior_term: true
+      include_xt_term: true
+      lens_light_mask_downweight_delay_fraction: 0.0
+      lens_light_mask_downweight_final: null
+      lens_light_mask_downweight_scheme: linear
+      lens_light_mask_downweight_start: null
+      lr: 1.0e-05
+      lr_conv: null
+      lr_conv_delay_fraction: 0.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_start_factor: 1.0
+      lr_light: null
+      lr_light_delay_fraction: 0.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_start_factor: 1.0
+      lr_min_ratio: 0.01
+      lr_source: null
+      lr_source_delay_fraction: 0.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_start_factor: 1.0
+      mc_algo: hmc
+      momentum: 0.8
+      num_steps: 400
+      prior_solver: gaussian
+      tau: 0.01
+      update_mode: jacobi
+  pnpdm:
+    mcmc_sampler_config:
+      amp_lr_apply_convergence: false
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_source: true
+      amp_lr_max_factor: 1.0
+      amp_lr_min_factor: 0.0001
+      amp_lr_power: 1.0
+      amp_lr_precondition: true
+      amp_lr_reference: 1.0
+      gradient_balance_diagnostics:
+        mode: 'off'
+      individual_regularizer_gradient_diagnostics:
+        enabled: false
+        inner_step_sampling: five_point
+      lens_light_likelihood_freeze_until_fraction: 0.0
+      lens_light_mask_downweight_delay_fraction: 0.0
+      lens_light_mask_downweight_final: null
+      lens_light_mask_downweight_scheme: linear
+      lens_light_mask_downweight_start: null
+      lr: 1.0e-06
+      lr_conv: 1.0e-06
+      lr_conv_delay_fraction: 0.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_start_factor: 1.0
+      lr_light: 1.0e-06
+      lr_light_delay_fraction: 0.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_start_factor: 1.0
+      lr_min_ratio: 0.01
+      lr_source: 1.0e-06
+      lr_source_delay_fraction: 0.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_start_factor: 1.0
+      num_steps: 400
+      source_likelihood_freeze_until_fraction: 0.0
+      tau: 0.01
+      tau_conv: 1
+      tau_conv_final: 1
+      tau_conv_scheme: linear
+      tau_conv_start: 1
+      tau_light: 1
+      tau_light_final: 1
+      tau_light_scheme: linear
+      tau_light_start: 1
+      tau_source: 1
+      tau_source_final: 1
+      tau_source_scheme: linear
+      tau_source_start: 1
+      update_mode: jacobi
+      use_lr_scheduler: false
+  prior_conditioning:
+    coupled_lens:
+      cfg:
+        enabled: false
+      interface: redshift
+      label_names:
+      - lens_redshift
+      label_values:
+        lens_redshift:
+          mode: scalar
+      mode: conditional
+    source:
+      cfg:
+        enabled: false
+      interface: none
+      label_names: []
+      label_values: {}
+      mode: none
+  substructure:
+    allow_inside_central_radius: false
+    batch_position_policy: shared_normalized
+    central_radius_pixels: null
+    enabled: false
+    max_position_attempts: 1000
+    min_separation_pixels: 4.0
+    position_seed: 42
+    reference_z_lens: 0.5
+    reference_z_source: 1.5
+    subhalos: []
+task_group:
+- pixel
+- pnpdm
+trajectory:
+  gradients:
+    mode: full
+    outer_sampling: all
+  record: false
+  save_raw: false
+  save_video: false
+  video_allband_only: true
+verbose: true
+wandb: false

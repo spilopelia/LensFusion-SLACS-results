@@ -1,0 +1,10 @@
+[
+  "adaptive/mass_profile.png",
+  "adaptive/mass_shape_structure.png",
+  "adaptive/parameter_distributions.png",
+  "reference/mass_profile.png",
+  "reference/mass_shape_structure.png",
+  "reference/parameter_distributions.png",
+  "window_definitions.json",
+  "window_fits.tsv"
+]

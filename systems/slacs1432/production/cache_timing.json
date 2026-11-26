@@ -1,0 +1,53 @@
+{
+  "total_seconds": 163.70674822293222,
+  "analysis_before_render_seconds": 94.1141573721543,
+  "render_and_ensemble_seconds": 69.59259078092873,
+  "mass_fits": {
+    "directory": "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1432/obs_slacs1432_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa2.0-b2.0-6.0-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1432_gold_literature_auto_central_full2x15_tol1e5_pointwise/evaluation/production_cache/mass_fits",
+    "version": "fixed_free_epl_pair_v1",
+    "numerical_version": "robust_fixed_then_free_v1",
+    "hits": 206,
+    "misses": 0
+  },
+  "measurements": {
+    "directory": "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1432/obs_slacs1432_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa2.0-b2.0-6.0-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1432_gold_literature_auto_central_full2x15_tol1e5_pointwise/evaluation/production_cache/measurements",
+    "stages": {
+      "source_hlr": {
+        "hits": 0,
+        "misses": 1,
+        "seconds": 0.07699477765709162
+      },
+      "einstein_radius": {
+        "hits": 0,
+        "misses": 1,
+        "seconds": 0.0782812349498272
+      },
+      "lens_light_hlr": {
+        "hits": 0,
+        "misses": 1,
+        "seconds": 0.06918230280280113
+      },
+      "critical_curve_area_einstein_radius": {
+        "hits": 0,
+        "misses": 102,
+        "seconds": 3.4943655617535114
+      },
+      "critical_curve_enclosed_kappa_area_arcsec2": {
+        "hits": 0,
+        "misses": 98,
+        "seconds": 12.808913189917803
+      },
+      "radial_mass_structure_profile": {
+        "hits": 0,
+        "misses": 226,
+        "seconds": 16.473756185732782
+      },
+      "isodensity_structure_profile": {
+        "hits": 2,
+        "misses": 230,
+        "seconds": 21.220768242143095
+      }
+    },
+    "miss_policy": "new exact input/settings/numerical-owner/library identity, or absent entry"
+  }
+}

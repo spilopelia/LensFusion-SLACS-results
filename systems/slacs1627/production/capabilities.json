@@ -1,0 +1,517 @@
+{
+  "build_complete": true,
+  "central_image_analysis": {
+    "aperture_radius_arcsec": 0.2,
+    "central_aperture_convergence_semantics": "mean finite kappa within a circular aperture centred on the maintained per-sample kappa peak; aperture radius equals the two-kappa-pixel profile-resolution floor",
+    "central_aperture_convergence_used_for_relation_panel": true,
+    "classification_center": "dataset-resolved observation/measurement centre",
+    "classification_domain": "pre_psf",
+    "classification_labels": [
+      "central_image_bright",
+      "central_image_faint"
+    ],
+    "classification_quantity": "central non-arc pre-PSF source-only peak divided by the brightest positive pre-PSF source-only peak on the canonical arc mask",
+    "classification_threshold": 0.001,
+    "enabled": true,
+    "exclude_arc_mask": true,
+    "inner_effective_slope_semantics": "log-linear slope through the first three kappa-profile bins; retained as a finite-baseline diagnostic but no longer used as the central-image relation-panel ordinate",
+    "local_slope_band_semantics": "p16-p84 ensemble spread is retained for the raw sub-resolution/transitional slope with reduced opacity and for the fully resolved slope with normal opacity",
+    "local_slope_semantics": "one three-bin raw t_eff(R)=-d ln(kappa)/d ln(R) estimator is retained at all available radii; dashed styling marks slope centres inside the two-kappa-pixel profile floor, dim solid marks stencil overlap with that floor, and normal solid marks complete-stencil resolved support",
+    "post_psf_diagnostic": true,
+    "post_psf_semantics": "same fixed central non-arc aperture and canonical arc reference after PSF convolution; diagnostic only and never used to relabel phenotype",
+    "profile_center": "maintained per-sample raw central kappa-peak centre",
+    "profile_file": "central_image_profiles.npz",
+    "profile_geometry": "per-sample free-EPL q/PA area-preserving ellipse centred on the kappa peak",
+    "profile_plot_radius_unit": "arcsec",
+    "profile_radius_range_re": [
+      0.0,
+      0.5
+    ],
+    "profile_resolution_semantics": "two kappa-grid pixels on the native convergence grid; displayed in arcsec using the convergence pixel scale and not defined by R_E",
+    "profile_schema_version": 5,
+    "scope": "final reviewed primary Einstein-radius group only",
+    "single_phenotype_semantics": "a one-sided bright/faint primary ensemble is a valid result; the threshold is never adapted to force two groups",
+    "threshold_semantics": "dimensionless pre-PSF central-non-arc to canonical-arc peak-ratio phenotype threshold, not a calibrated observational detection significance",
+    "used_for_er_modes": false,
+    "used_for_representative_selection": false,
+    "used_for_selection": false
+  },
+  "component_ownership": {
+    "convergence": {
+      "external_reference_configured": false,
+      "final_owner": "latent",
+      "provenance": "evaluation_cache"
+    },
+    "lens_light": {
+      "external_reference_configured": false,
+      "final_owner": "latent",
+      "provenance": "evaluation_cache"
+    },
+    "source": {
+      "external_reference_configured": false,
+      "final_owner": "latent",
+      "provenance": "evaluation_cache"
+    }
+  },
+  "cosmology": {
+    "h0_km_s_mpc": 67.74,
+    "omega_m": 0.3089
+  },
+  "einstein_radius": {
+    "critical_area": {
+      "boundary_margin_pixels": 1.0,
+      "definition": "sqrt(area enclosed by selected tangential critical curve / pi)",
+      "enabled": true,
+      "enclosed_mass_definition": "Sigma_crit times supersampled integral of kappa dA inside the selected closed critical contour",
+      "enclosed_mass_field": "critical_curve_mass_msun",
+      "field": "einstein_radius_critical_arcsec",
+      "mean_kappa_field": "critical_curve_mean_kappa",
+      "rejects_boundary_touching": true,
+      "requires_enclosing_center": true,
+      "role": "secondary_topology_and_enclosed_mass_diagnostic",
+      "used_for_einstein_mass": false,
+      "used_for_mode_grouping": false,
+      "used_for_primary_einstein_mass": false
+    },
+    "primary": {
+      "center": "per-sample raw central convergence peak",
+      "definition": "circular mean convergence equals one",
+      "field": "einstein_radius_arcsec",
+      "used_for_einstein_mass": true,
+      "used_for_mode_grouping": true
+    }
+  },
+  "ensemble_interpretation": "reconstruction ensemble; p16/p50/p84 are ensemble percentiles, not calibrated Bayesian credible intervals",
+  "epl": {
+    "center_bound_review_fraction": 0.9,
+    "center_bound_semantics": "QC only; optimizer result is not modified when the free centre approaches its component-wise bound",
+    "fit_radius_re": [
+      0.5,
+      1.5
+    ],
+    "fits_core": false,
+    "fixed_free_improvement_fields": [
+      "effective_epl_fixed_free_mismatch_improvement",
+      "effective_epl_fixed_free_mismatch_improvement_fraction",
+      "effective_epl_fixed_free_robust_cost_improvement"
+    ],
+    "free_center_fit": "effective_epl_free_* fits the same fixed data annulus with a free centre and defines the global effective mass centre used by radial/isodensity structure diagnostics",
+    "free_center_initialization": "optimized fixed-centre EPL when available; generic image-moment initializer fallback",
+    "free_center_offset_fields": [
+      "effective_epl_free_center_offset_from_reference_arcsec",
+      "effective_epl_free_center_offset_from_kappa_peak_arcsec"
+    ],
+    "implied_einstein_radius_field": "effective_epl_implied_einstein_radius_arcsec",
+    "implied_re_fraction_review": 0.1,
+    "mismatch_semantics": "mismatch_log_rms is the ordinary RMS log-kappa residual used for scientific compression diagnostics; it is not the optimizer objective",
+    "normalization_semantics": "normalization_at_re is fitted freely and is not assumed to equal the conventional EPL lens-strength normalization",
+    "optimizer_objective": "SciPy least_squares soft_l1 loss with f_scale=0.15; robust_cost_per_fit_pixel stores 2*result.cost/N_fit",
+    "reference_center_fit": "effective_epl_* remains the literature-facing fit fixed to the resolved lens-light/reference centre",
+    "semantics": "effective 2-D EPL-equivalent post-processing compression of reconstructed kappa; not an image-plane EPL lens-model posterior",
+    "slope_convention": "gamma_prime = t + 1"
+  },
+  "has_absolute_radec": true,
+  "has_celestial_wcs": true,
+  "has_lens_redshift": true,
+  "has_photometric_calibration": true,
+  "has_physical_kappa_conversion": true,
+  "has_sky_orientation": true,
+  "has_source_redshift": true,
+  "infers_external_shear": false,
+  "intensity_diagnostics": {
+    "endpoint_schema_version": 1,
+    "grouping": "existing_reviewed_er_groups",
+    "peak_distribution": "physical_map_peak_by_er_group",
+    "raw_range_recovered_from_clipped_maps": false,
+    "status": "written",
+    "used_for_selection": false
+  },
+  "isodensity_structure": {
+    "arc_azimuth_bins": 72,
+    "arc_support_half_width_re": 0.1,
+    "arc_support_semantics": "azimuthal fraction of each radial annulus covered by the maintained arc mask; reported as QC and not used as a morphology fitting weight",
+    "centroid_drift_semantics": "free contour-centre displacement relative to the global free-EPL centre",
+    "contour_selection": "closed contour enclosing the global reference centre at the kappa level inferred from the circularized profile",
+    "enabled": true,
+    "global_reference_center": "per-sample free-centre global effective EPL mass centre",
+    "harmonic_parameterization": "a_m cos(m theta)+b_m sin(m theta); amplitude=hypot(a_m,b_m), phase=atan2(b_m,a_m)/m",
+    "m1_semantics": "fractional radial m=1 residual around a separately fitted ellipse whose centre is fixed to the global free-EPL centre",
+    "m3_m4_semantics": "fractional radial m=3/m=4 residuals around the free-centre ellipse after translation/q/PA are absorbed",
+    "minimum_area_radius_pixels": 3.0,
+    "primary_shape_semantics": "q/PA are from a free-centre, area-preserving ellipse fit to each selected contour",
+    "profile_file": "mass_isodensity_profiles.npz",
+    "profile_radius_re": [
+      0.3,
+      0.4,
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0
+    ],
+    "profile_schema_version": 3,
+    "profile_validity": "outward decreasing kappa level, increasing area and nested central contours; raw fits retained for QC",
+    "radial_summary_support": {
+      "denominator": "complete primary ensemble",
+      "low_support": "pale median; dashed interval edges; light fill alpha .07; singleton median only",
+      "normal_style_minimum": 2,
+      "normal_style_minimum_fraction": 0.5
+    },
+    "reporting_fields": [
+      "profile_radius_re",
+      "profile_q",
+      "profile_pa_image_deg",
+      "profile_q_valid",
+      "profile_pa_valid"
+    ],
+    "reporting_radius": "actual contour area-equivalent radius / native R_E; interpolated to profile_radius_re only within contiguous valid support",
+    "target_radii_re": [
+      0.2,
+      0.3,
+      0.4,
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.4,
+      1.5,
+      1.6,
+      1.8,
+      2.0,
+      2.2
+    ],
+    "target_sampling_policy": "requested levels plus required publication support/guards; separate common reporting grid",
+    "used_for_er_modes": false,
+    "used_for_selection": false
+  },
+  "kappa_prior_caveat": "The convergence diffusion prior was trained on a population associated with a fixed reference lensing geometry. This may prefer some numerical kappa amplitudes, but the inferred kappa is used directly as the observed system's reduced convergence and is not rescaled to the training geometry.",
+  "kappa_prior_reference_lens_redshift": 0.5,
+  "kappa_prior_reference_source_redshift": 1.5,
+  "kappa_prior_reference_used_to_rescale_inferred_kappa": false,
+  "kappa_semantics": "dimensionless_reduced_convergence",
+  "mass_scalar_version": "epl_host_reference_windows_v3",
+  "mass_window_comparison": {
+    "definitions": "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/window_definitions.json",
+    "enabled": true,
+    "figures": [
+      "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/reference/parameter_distributions.png",
+      "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/reference/mass_profile.png",
+      "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/reference/mass_shape_structure.png",
+      "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/adaptive/parameter_distributions.png",
+      "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/adaptive/mass_profile.png",
+      "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/adaptive/mass_shape_structure.png"
+    ],
+    "table": "/home/user/ckwan1/ml_project/strong-lensing-sampling/results/literature/slacs1627/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/maskv3-565317a33174/fov-auto-src2.0-c0.0-0.0/sa0.3-b0.3-0.6-llmge-scalar1p2-fixed-mgeg8-r4.0-smin1.0-mgescale1.5-mgeu1.2-mf2.0/cbright-r0p40arcsec-pk16-laf0-4-obs-cen-w1000-th0p001-r0p20-prepsf-dapsonly/bp-rasterized-d3-w10-invalid10.0-steph0.50-cw10000.0-cs1.0-0.0-h0.90-hw10000.0-hs1.0-0.0-h0.90-cnnone-hnnone-bfull-r0-eberr-cprbm-crllref-hprbm-hrllref-llref-scipy_full_mge-kbp100.0-steph0.50-stS1.0p1.0-K1.0p0.0-C1.0p0.0-H1.0p0.0/lrptrue-p1.0-f1e-4-1.0/lgmdefault_arc-dw0.005-1.0-d0.3-smcenter_circle-sr0.20-sarctrue-kr0.20-karctrue-llcgnone/daps-m400-o250-tau1-lr1e-5-paS1.0-K1.0-L1.0-x0hatpfode-f0.0-1.0-latsource+lens_light-bs1.0-bk0.0-bl1.0-pnpdm-o100-m400-diff40-rho0.3-0.015-lrS1e-6-K1e-6-L1e-6-llfrstartc4m/seed42/obs_slacs1627_gold_literature_auto_central_full2x15_tol1e5_pointwise/production/mass_windows/window_fits.tsv"
+  },
+  "medoid": {
+    "active_fields": [
+      "source",
+      "convergence",
+      "lens_light"
+    ],
+    "tie": false
+  },
+  "metadata_sources": {
+    "observation_fits": {
+      "available": true,
+      "path": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1627/f814W/cutout_cr_sci.fits"
+    },
+    "physical_redshift": {
+      "available": true,
+      "matched": true,
+      "notes": "SDSS J1627-0053",
+      "path": "/home/user/ckwan1/ml_project/strong-lensing-sampling/data/metadata/slacs_gold_physical_redshifts.txt",
+      "reference": "LeafMelia2018_MNRAS478_5104_Table1",
+      "type": "catalog"
+    },
+    "system_identity": {
+      "source": "observation_image_path",
+      "value": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1627/f814W/cutout_cr_sci.fits"
+    }
+  },
+  "ordinary_single_source_forward_uses_physical_redshift": false,
+  "physical_lens_redshift": 0.208,
+  "physical_source_redshifts": [
+    0.524
+  ],
+  "position_coordinates": {
+    "absolute_radec_available_from_observation_wcs": true,
+    "absolute_radec_reported": false,
+    "lens_light_center_preference": "active fitted/reference geometry; final lens-light flux centroid fallback",
+    "lens_light_reference_to_reconstructed_offset_semantics": "finite only when an independent active fitted/reference lens-light geometry exists; unavailable rather than zero when the production reference itself falls back to the reconstructed-light centroid",
+    "mass_center": "free-centre effective-EPL compression over the configured annulus",
+    "mass_light_east_north_reported_when_available": true,
+    "mass_reference": "lens-light centre",
+    "model_frame_origin": "maintained observation/model origin; stored only for reproducibility",
+    "pa_summary": {
+      "fields": [
+        "effective_epl_free_pa_image_deg",
+        "effective_epl_free_pa_sky_deg",
+        "effective_epl_pa_image_deg",
+        "effective_epl_pa_sky_deg",
+        "lens_light_pa_einstein_image_deg",
+        "lens_light_pa_einstein_sky_deg",
+        "mass_isodensity_free_pa_einstein_image_deg",
+        "mass_isodensity_free_pa_einstein_sky_deg",
+        "mass_pa_einstein_image_deg",
+        "mass_pa_einstein_reliable_image_deg",
+        "mass_pa_einstein_reliable_sky_deg",
+        "mass_pa_einstein_sky_deg",
+        "mass_pa_inner_image_deg",
+        "mass_pa_inner_reliable_image_deg",
+        "mass_pa_inner_reliable_sky_deg",
+        "mass_pa_inner_sky_deg",
+        "mass_pa_outer_image_deg",
+        "mass_pa_outer_reliable_image_deg",
+        "mass_pa_outer_reliable_sky_deg",
+        "mass_pa_outer_sky_deg"
+      ],
+      "folded_differences": "ordinary scalar percentiles",
+      "interval": "continuous p16/p50/p84 branch; median in [0,180), endpoints unwrapped",
+      "reference": "ensemble doubled-angle mean, independent of representative",
+      "undefined_reference": "unavailable quantiles; finite sample count and resultant retained"
+    },
+    "primary_reporting_frame": "physical_relative_angular_offsets_arcsec_with_optional_sky_east_north",
+    "reconstructed_lens_light_center_fields": [
+      "lens_light_reconstructed_center_x_arcsec",
+      "lens_light_reconstructed_center_y_arcsec",
+      "lens_light_reference_to_reconstructed_offset_arcsec"
+    ],
+    "sky_orientation_available": true,
+    "sky_pa_convention": "degrees east of north, modulo 180",
+    "source_centroid": "flux-weighted source-plane centroid",
+    "source_reference": "effective mass centre",
+    "x_convention": "+x increases tensor column",
+    "y_convention": "+y increases tensor row (down in maintained display)"
+  },
+  "production_analysis_version": 51,
+  "production_modes": {
+    "automatic_er_clustering": {
+      "candidate_min_gap_iqr": {
+        "2": 0.07044969472943358,
+        "3": 0.07044969472943358,
+        "4": 0.07044969472943358
+      },
+      "candidate_min_gap_value": {
+        "2": 0.0003669261932373047,
+        "3": 0.0003669261932373047,
+        "4": 0.0003669261932373047
+      },
+      "candidate_mode_sizes": {
+        "2": [
+          46,
+          54
+        ],
+        "3": [
+          16,
+          30,
+          54
+        ],
+        "4": [
+          16,
+          30,
+          17,
+          37
+        ]
+      },
+      "candidate_silhouettes": {
+        "2": 0.6763157359467339,
+        "3": 0.6491908826181017,
+        "4": 0.6234426224278813
+      },
+      "gap_scale": 0.005208343267440796,
+      "gap_scale_source": "iqr",
+      "iqr": 0.005208343267440796,
+      "median": 1.217394232749939,
+      "minimum_gap_iqr": 0.75,
+      "minimum_mode_size": 3,
+      "minimum_silhouette": 0.45,
+      "q25": 1.2146642208099365,
+      "q75": 1.2198725640773773,
+      "selected_mode_count": 1,
+      "silhouette": NaN
+    },
+    "automatic_mode_fields": [
+      "automatic_er_mode",
+      "automatic_mode_id"
+    ],
+    "automatic_primary_mode": "er00",
+    "effective_minimum_er_gap_iqr": 0.75,
+    "er_gap_source": "config",
+    "grouping_variable": "einstein_radius_arcsec",
+    "mode_representatives": {
+      "er00": "run0043_sample0000"
+    },
+    "primary_mode": "er00",
+    "primary_selected_compatibility": "alias of reviewed_primary_selected",
+    "representative_source": "automatic_medoid",
+    "review_status": "auto_confident",
+    "reviewed_er_clustering": {
+      "candidate_min_gap_iqr": {
+        "2": 0.07044969472943358,
+        "3": 0.07044969472943358,
+        "4": 0.07044969472943358
+      },
+      "candidate_min_gap_value": {
+        "2": 0.0003669261932373047,
+        "3": 0.0003669261932373047,
+        "4": 0.0003669261932373047
+      },
+      "candidate_mode_sizes": {
+        "2": [
+          46,
+          54
+        ],
+        "3": [
+          16,
+          30,
+          54
+        ],
+        "4": [
+          16,
+          30,
+          17,
+          37
+        ]
+      },
+      "candidate_silhouettes": {
+        "2": 0.6763157359467339,
+        "3": 0.6491908826181017,
+        "4": 0.6234426224278813
+      },
+      "gap_scale": 0.005208343267440796,
+      "gap_scale_source": "iqr",
+      "iqr": 0.005208343267440796,
+      "median": 1.217394232749939,
+      "minimum_gap_iqr": 0.75,
+      "minimum_mode_size": 3,
+      "minimum_silhouette": 0.45,
+      "q25": 1.2146642208099365,
+      "q75": 1.2198725640773773,
+      "selected_mode_count": 1,
+      "silhouette": NaN
+    },
+    "reviewed_mode_fields": [
+      "er_mode",
+      "mode_id",
+      "reviewed_primary_base_selected",
+      "reviewed_primary_membership_override",
+      "reviewed_primary_selected"
+    ],
+    "reviewed_primary_er": {
+      "auto_half_width_arcsec": null,
+      "auto_local_count": null,
+      "auto_local_fraction": 0.25,
+      "auto_local_mad_arcsec": null,
+      "auto_mad_scale": 1.5,
+      "auto_max_fraction_of_representative": 0.15,
+      "auto_min_fraction_of_representative": 0.05,
+      "base_primary_count": 100,
+      "base_selection_source": "automatic_mode",
+      "manual_exclude": [],
+      "manual_exclude_count": 0,
+      "manual_include": [],
+      "manual_include_count": 0,
+      "max_arcsec": null,
+      "membership_override_applied": false,
+      "min_arcsec": null,
+      "mode": "automatic_mode",
+      "representative_er_arcsec": null,
+      "selection_source": "automatic_mode"
+    },
+    "reviewed_primary_semantics": "automatic_mode preserves the unaided ER partition when no per-sample primary edits are present; auto_window/explicit_window or reviewed-primary include/exclude edits lock the final primary set as one reviewed group and recluster the remaining mode candidates with the same ER-only algorithm",
+    "source_hlr_role": "diagnostic_and_gallery_only"
+  },
+  "production_qc": {
+    "fractional_support_floor": 0.001,
+    "mode_collection_size": 5,
+    "primary_mode_stability": "pixelwise p50 plus absolute and supported fractional p16-p84 half-width",
+    "uncertainty_semantics": "reconstruction-ensemble dispersion; not calibrated Bayesian posterior uncertainty"
+  },
+  "publication_figures": {
+    "central_image": "central_image_structure_paper.png",
+    "central_profile_display_range_arcsec": [
+      0.0,
+      0.3
+    ],
+    "central_summary": "pixelwise arithmetic-mean maps and median per-reconstruction elliptical profiles; classification unchanged",
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "legend_policy": "grey frame; up to three entries on one row, otherwise two rows in reading order",
+    "map_coordinates": "tensor-frame angular offsets from the median-map free-EPL centre; no image array shift/flip",
+    "mass_structure": "mass_shape_structure_paper.png",
+    "mass_summary": "pixelwise median convergence map with its directly fitted median-map contours/ellipses; ensemble contour q/PA and circular slope are separate measurements",
+    "radial_display_range_re": [
+      0.3,
+      2.0
+    ]
+  },
+  "radial_mass_structure": {
+    "annulus_width_re": 0.2,
+    "center": "per-sample free-centre global effective EPL mass centre",
+    "enabled": true,
+    "profile_file": "mass_structure_profiles.npz",
+    "radial_summary_support": {
+      "denominator": "complete primary ensemble",
+      "low_support": "pale median; dashed interval edges; light fill alpha .07; singleton median only",
+      "normal_style_minimum": 2,
+      "normal_style_minimum_fraction": 0.5
+    },
+    "radius_range_re": [
+      0.2,
+      2.0
+    ],
+    "shape_semantics": "annular 2-D EPL-equivalent q/PA with centre and local slope fixed",
+    "slope_semantics": "robust finite-window log-linear fit of circular annular mean kappa versus radius; gamma_prime=t+1",
+    "slope_window_re": 0.4,
+    "summary_regions_re": {
+      "einstein": [
+        0.8,
+        1.2
+      ],
+      "inner": [
+        0.2,
+        0.5
+      ],
+      "outer": [
+        1.5,
+        2.0
+      ]
+    },
+    "used_for_er_modes": false,
+    "used_for_selection": false
+  },
+  "scalar_measurement_version": "flux_centroid_hlr_adjacent_er_v2",
+  "schema_version": 12,
+  "sigma_crit_msun_kpc2": 4041551024.000635,
+  "subhalo_screen": {
+    "arc_mask_role": "highest observational-support tier; not a hard requirement",
+    "borderline_count": 0,
+    "candidate_count": 3,
+    "candidate_residual": "pixelwise median across per-sample (kappa_i - screening_EPL_i)",
+    "default_candidate_search": "restricted to ER-extended support",
+    "detection_semantics": "uncalibrated reconstruction screening; formal detection requires smooth-null and injected-subhalo calibration",
+    "enabled": true,
+    "light_qc": "smooth-reference lens-light residual plus source-stealing/source-like measurement morphology when available",
+    "localization_qc": "peak-position persistence plus connected-component size/elongation",
+    "macro_qc": "EPL fit success/mismatch, free-EPL Einstein-scale consistency, and broad low-order angular residual structure",
+    "output_dir": "subhalo_screen",
+    "possible_subhalo_count": 0,
+    "qc_fail_count": 2,
+    "qc_review_count": 1,
+    "scientific_owner": "utils.subhalo_screen.build_subhalo_screen_diagnostics",
+    "screening_epl": "R_E-matched smooth null; separate from the historical free-normalization literature-facing effective EPL",
+    "support_region_semantics": "qualitative data/geometric support, not calibrated confidence probability",
+    "support_regions": [
+      "arc_supported",
+      "er_core",
+      "er_extended"
+    ]
+  },
+  "system_id": "slacs1627"
+}

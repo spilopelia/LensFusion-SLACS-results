@@ -1,0 +1,20 @@
+schema_version: 1
+representative_sample: run0039_sample0000
+representative_reason: ''
+er_gap_iqr_override: null
+minimum_mode_size_override: null
+reviewed_primary_er:
+  mode: explicit_window
+  min_arcsec: 1.0
+  max_arcsec: 1.2
+  auto_local_fraction: 0.25
+  auto_mad_scale: 1.5
+  auto_min_fraction_of_representative: 0.05
+  auto_max_fraction_of_representative: 0.15
+reviewed_primary_include: []
+reviewed_primary_exclude:
+- run0016_sample0000
+- run0058_sample0000
+- run0091_sample0000
+- run0006_sample0000
+- run0073_sample0000

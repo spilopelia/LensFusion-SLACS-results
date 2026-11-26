@@ -1,0 +1,677 @@
+{
+  "comparison": {
+    "enabled": true,
+    "mass_scalar_version": "epl_host_reference_windows_v3",
+    "windows": [
+      {
+        "id": "reference",
+        "inner_rule": "relative",
+        "radius_re": [
+          0.5,
+          1.5
+        ]
+      },
+      {
+        "id": "adaptive",
+        "inner_cap_arcsec": 0.8,
+        "inner_floor_arcsec": 0.4,
+        "inner_max_re": 0.8,
+        "inner_rule": "adaptive",
+        "radius_re": [
+          0.5,
+          1.5
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "adaptive": {
+      "mean/fixed": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            -0.005970123717046416,
+            -0.005970123717046416,
+            -0.005970123717046416
+          ],
+          "median": 1.569720234519763,
+          "paired_delta_percentiles": [
+            -0.005970123717046416,
+            -0.005970123717046416,
+            -0.005970123717046416
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.2843739973186814,
+            0.2843739973186814,
+            0.2843739973186814
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.2843739973186814,
+            0.2843739973186814,
+            0.2843739973186814
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.004629595831575739,
+            0.004629595831575739,
+            0.004629595831575739
+          ],
+          "median": 0.595148862225661,
+          "paired_delta_percentiles": [
+            0.004629595831575739,
+            0.004629595831575739,
+            0.004629595831575739
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "mean/free": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            -0.006185371878152157,
+            -0.006185371878152157,
+            -0.006185371878152157
+          ],
+          "median": 1.5719729283159989,
+          "paired_delta_percentiles": [
+            -0.006185371878152157,
+            -0.006185371878152157,
+            -0.006185371878152157
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.29829016812090003,
+            0.29829016812090003,
+            0.29829016812090003
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.29829016812090003,
+            0.29829016812090003,
+            0.29829016812090003
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.007553312733856399,
+            0.007553312733856399,
+            0.007553312733856399
+          ],
+          "median": 0.6003920700751264,
+          "paired_delta_percentiles": [
+            0.007553312733856399,
+            0.007553312733856399,
+            0.007553312733856399
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "median/fixed": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0012732496206602217,
+            0.0012732496206602217,
+            0.0012732496206602217
+          ],
+          "median": 1.5726508793371037,
+          "paired_delta_percentiles": [
+            0.0012732496206602217,
+            0.0012732496206602217,
+            0.0012732496206602217
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.344625225070061,
+            0.344625225070061,
+            0.344625225070061
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.344625225070061,
+            0.344625225070061,
+            0.344625225070061
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.005392922407825407,
+            0.005392922407825407,
+            0.005392922407825407
+          ],
+          "median": 0.5928994004387343,
+          "paired_delta_percentiles": [
+            0.005392922407825407,
+            0.005392922407825407,
+            0.005392922407825407
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "median/free": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0021244686856003447,
+            0.0021244686856003447,
+            0.0021244686856003447
+          ],
+          "median": 1.5751898004353873,
+          "paired_delta_percentiles": [
+            0.0021244686856003447,
+            0.0021244686856003447,
+            0.0021244686856003447
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.3476678105631379,
+            0.3476678105631379,
+            0.3476678105631379
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.3476678105631379,
+            0.3476678105631379,
+            0.3476678105631379
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.007660103590456657,
+            0.007660103590456657,
+            0.007660103590456657
+          ],
+          "median": 0.5993423840177425,
+          "paired_delta_percentiles": [
+            0.007660103590456657,
+            0.007660103590456657,
+            0.007660103590456657
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "reconstruction/fixed": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 100,
+        "common_reference_count": 100,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            -0.020574019715304353,
+            0.0,
+            0.023590366636989796
+          ],
+          "median": 1.5937024853318924,
+          "paired_delta_percentiles": [
+            -0.020574019715304353,
+            0.0,
+            0.023590366636989796
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            -0.3470265228767596,
+            0.0,
+            0.8726829193164655
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            -0.3470265228767596,
+            0.0,
+            0.8726829193164655
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            -0.007933977308220732,
+            0.0,
+            0.01539520831116735
+          ],
+          "median": 0.5843998011860504,
+          "paired_delta_percentiles": [
+            -0.007933977308220732,
+            0.0,
+            0.01539520831116735
+          ]
+        },
+        "requested": 100,
+        "statuses": {
+          "available": 100
+        },
+        "successful": 100
+      },
+      "reconstruction/free": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 100,
+        "common_reference_count": 100,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            -0.021296812309302134,
+            0.0,
+            0.029999831717999186
+          ],
+          "median": 1.607876350553839,
+          "paired_delta_percentiles": [
+            -0.021296812309302134,
+            0.0,
+            0.029999831717999186
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            -0.3967204798785167,
+            0.0,
+            0.9672967597773913
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            -0.3967204798785167,
+            0.0,
+            0.9672967597773913
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            -0.004154743162178183,
+            0.0018328372777572932,
+            0.01972964989481916
+          ],
+          "median": 0.5957507787500136,
+          "paired_delta_percentiles": [
+            -0.004154743162178183,
+            0.0018328372777572932,
+            0.01972964989481916
+          ]
+        },
+        "requested": 100,
+        "statuses": {
+          "available": 100
+        },
+        "successful": 100
+      },
+      "selected_recovery/fixed": {
+        "gamma_prime": {
+          "n": 0,
+          "percentiles": []
+        },
+        "pa_image_deg": {
+          "n": 0,
+          "percentiles": []
+        },
+        "q": {
+          "n": 0,
+          "percentiles": []
+        }
+      },
+      "selected_recovery/free": {
+        "gamma_prime": {
+          "n": 0,
+          "percentiles": []
+        },
+        "pa_image_deg": {
+          "n": 0,
+          "percentiles": []
+        },
+        "q": {
+          "n": 0,
+          "percentiles": []
+        }
+      }
+    },
+    "reference": {
+      "mean/fixed": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 1.5756903582368094,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 0.5905192663940853,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "mean/free": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 1.578158300194151,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 0.59283875734127,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "median/fixed": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 1.5713776297164435,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 0.5875064780309089,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "median/free": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 1,
+        "common_reference_count": 1,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 1.573065331749787,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 0.5916822804272859,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested": 1,
+        "statuses": {
+          "available": 1
+        },
+        "successful": 1
+      },
+      "reconstruction/fixed": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 100,
+        "common_reference_count": 100,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 1.5891779348152633,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 0.5857032943261448,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested": 100,
+        "statuses": {
+          "available": 100
+        },
+        "successful": 100
+      },
+      "reconstruction/free": {
+        "boundary_limited": 0,
+        "common_all_windows_count": 100,
+        "common_reference_count": 100,
+        "gamma_prime": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 1.595252202454008,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "pa_image_deg": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": null,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "q": {
+          "common_all_windows_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": 0.5944716710856265,
+          "paired_delta_percentiles": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "requested": 100,
+        "statuses": {
+          "available": 100
+        },
+        "successful": 100
+      },
+      "selected_recovery/fixed": {
+        "gamma_prime": {
+          "n": 0,
+          "percentiles": []
+        },
+        "pa_image_deg": {
+          "n": 0,
+          "percentiles": []
+        },
+        "q": {
+          "n": 0,
+          "percentiles": []
+        }
+      },
+      "selected_recovery/free": {
+        "gamma_prime": {
+          "n": 0,
+          "percentiles": []
+        },
+        "pa_image_deg": {
+          "n": 0,
+          "percentiles": []
+        },
+        "q": {
+          "n": 0,
+          "percentiles": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+schema_version: 1
+representative_sample: null
+representative_reason: ''
+er_gap_iqr_override: null
+minimum_mode_size_override: null
+reviewed_primary_er:
+  mode: explicit_window
+  min_arcsec: 1.0
+  max_arcsec: 1.65
+  auto_local_fraction: 0.25
+  auto_mad_scale: 1.5
+  auto_min_fraction_of_representative: 0.05
+  auto_max_fraction_of_representative: 0.15
+reviewed_primary_include: []
+reviewed_primary_exclude:
+- run0051_sample0000
+- run0001_sample0000
+- run0086_sample0000
+- run0021_sample0000
+- run0069_sample0000
+- run0009_sample0000
+- run0085_sample0000
+- run0044_sample0000
+- run0020_sample0000
+- run0048_sample0000
+- run0047_sample0000
+- run0096_sample0000

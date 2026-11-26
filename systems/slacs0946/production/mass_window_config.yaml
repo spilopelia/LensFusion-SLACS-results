@@ -1,0 +1,15 @@
+enabled: true
+windows:
+- id: reference
+  inner_rule: relative
+  radius_re:
+  - 0.5
+  - 1.5
+- id: adaptive
+  inner_cap_arcsec: 0.8
+  inner_floor_arcsec: 0.4
+  inner_max_re: 0.8
+  inner_rule: adaptive
+  radius_re:
+  - 0.5
+  - 1.5

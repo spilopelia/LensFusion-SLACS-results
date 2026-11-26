@@ -1,0 +1,52 @@
+{
+  "image_fov_arcsec": 5.7,
+  "image_pixels": 115,
+  "kappa_fov_arcsec": 5.7,
+  "kappa_pixels": 128,
+  "lens_light_fov_arcsec": 5.7,
+  "lens_light_pixels": 128,
+  "policy_mode": "match_resolved_measurement",
+  "schema": "resolved-observation-geometry-v1",
+  "source_fov_arcsec": 2.0,
+  "source_pixels": 128,
+  "spatial_crop": {
+    "arc_extent_x_arcsec": 2.45,
+    "arc_extent_y_arcsec": 2.45,
+    "arc_mask_path": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1213/f814W/cutout_cr_sci_arc_mask.npy",
+    "arc_mask_positive_pixels": 3893,
+    "arc_required_fov_arcsec": 5.7,
+    "cap_applied": false,
+    "crop_fov_x_arcsec": 5.7,
+    "crop_fov_y_arcsec": 5.7,
+    "crop_height": 115,
+    "crop_width": 115,
+    "cropped_center_x": 57.0,
+    "cropped_center_y": 57.0,
+    "floor_applied": false,
+    "is_identity": false,
+    "margin_arcsec": 0.4,
+    "max_fov_arcsec": null,
+    "min_fov_arcsec": 4.8,
+    "mode": "arc_mask_extent",
+    "original_center_x": 120.0,
+    "original_center_y": 119.0,
+    "original_fov_x_arcsec": 11.950000000000001,
+    "original_fov_y_arcsec": 11.950000000000001,
+    "original_height": 240,
+    "original_width": 240,
+    "pixel_scale_arcsec": 0.05,
+    "requested_fov_arcsec": 5.7,
+    "x_slice": [
+      63,
+      178
+    ],
+    "x_start": 63,
+    "x_stop": 178,
+    "y_slice": [
+      62,
+      177
+    ],
+    "y_start": 62,
+    "y_stop": 177
+  }
+}
